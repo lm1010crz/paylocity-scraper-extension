@@ -1,0 +1,71 @@
+<!doctype html>
+<html>
+<head>
+  <meta charset="utf-8" />
+  <title>Paylocity Timecard Scraper</title>
+  <link rel="stylesheet" href="popup.css" />
+</head>
+<body>
+  <header>
+    <h1>Paylocity Timecard Scraper</h1>
+    <div class="url" id="pageUrl"></div>
+  </header>
+
+  <section>
+    <label class="row">
+      <span>Table CSS</span>
+      <input id="tableCss" type="text" spellcheck="false" />
+    </label>
+    <label class="row">
+      <span>Row CSS</span>
+      <input id="rowCss" type="text" spellcheck="false" />
+    </label>
+    <label class="row">
+      <span>Cell CSS</span>
+      <input id="cellCss" type="text" spellcheck="false" />
+    </label>
+
+    <div class="opts">
+      <label><input type="checkbox" id="allFrames" checked /> Search iframes</label>
+      <label><input type="checkbox" id="includeHeader" checked /> Include &lt;th&gt; cells</label>
+      <label><input type="checkbox" id="trimText" checked /> Collapse whitespace</label>
+    </div>
+
+    <div class="buttons">
+      <button id="detectBtn" type="button">Auto-detect tables</button>
+      <button id="scrapeBtn" type="button" class="primary">Scrape</button>
+    </div>
+  </section>
+
+  <section id="presets">
+    <span class="lbl">Presets:</span>
+    <button class="preset" data-table="table" data-row="tbody tr" data-cell="td, th">Generic</button>
+    <button class="preset" data-table=".k-grid" data-row=".k-grid-content tr" data-cell="td">Kendo grid</button>
+    <button class="preset" data-table="[role=grid]" data-row="[role=row]" data-cell="[role=gridcell], [role=columnheader]">ARIA grid</button>
+    <button class="preset" data-table=".timecard-grid, .timecard-table" data-row="tr" data-cell="td, th">Paylocity guess</button>
+  </section>
+
+  <section id="status" class="status"></section>
+
+  <section id="detect" class="detect hidden">
+    <div class="detect-head">Detected tables — click to fill selectors:</div>
+    <ul id="detectList"></ul>
+  </section>
+
+  <section id="preview" class="preview hidden">
+    <div class="preview-head">
+      <span id="previewMeta"></span>
+      <div class="preview-actions">
+        <button id="copyTsvBtn" type="button">Copy TSV (Excel)</button>
+        <button id="downloadCsvBtn" type="button">Download CSV</button>
+        <button id="downloadJsonBtn" type="button">Download JSON</button>
+      </div>
+    </div>
+    <div class="preview-table-wrap">
+      <table id="previewTable"></table>
+    </div>
+  </section>
+
+  <script src="popup.js"></script>
+</body>
+</html>
